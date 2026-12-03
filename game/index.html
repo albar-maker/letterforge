@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LETTERFORGE — 60-Second Word Rush</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%92%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="brand">
+      <span class="logo">LETTERFORGE</span>
+      <span class="tagline">60-second word rush — forge words, chain them, beat the clock</span>
+    </div>
+    <div class="hud">
+      <div class="hud-box"><label>SCORE</label><b id="score">0</b></div>
+      <div class="hud-box"><label>BEST</label><b id="best">0</b></div>
+      <div class="hud-box"><label>LEVEL</label><b id="level">1</b></div>
+      <div class="hud-box timer"><label>TIME</label><b id="time-text">60s</b><div class="timebar"><div id="time-fill"></div></div></div>
+      <button id="pause" type="button">⏸ Pause (Esc)</button>
+      <button id="mute" type="button">🔊 Sound on</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="board">
+      <p id="chain" class="chain">Chain: forge a word, then start the next with its last letter!</p>
+      <p class="chain-mult"><span id="chain-mult">×1</span> chain bonus</p>
+
+      <div id="riddle" class="riddle hidden">
+        <b>🧩 RIDDLE CARD <span id="riddle-time">12s</span></b>
+        <span id="riddle-clue"></span>
+        <em>Forge the answer from your rack: +150 pts &amp; +3s</em>
+      </div>
+
+      <div id="word" class="word empty">—</div>
+      <p id="word-hint" class="word-hint">Type or tap letters — 3 to 8 letters</p>
+
+      <div id="rack" class="rack" role="group" aria-label="Letter rack"></div>
+
+      <div class="controls">
+        <button id="forge" type="button" class="primary">⚒ FORGE (Enter)</button>
+        <button id="shuffle" type="button">🔀 Shuffle</button>
+        <button id="clear" type="button">✕ Clear</button>
+      </div>
+
+      <p id="message" class="message info">Forge your first word!</p>
+
+      <div class="stats">
+        <span>Words <b id="stat-words">0</b></span>
+        <span>Best word <b id="stat-best">—</b></span>
+        <span>Accuracy <b id="stat-acc">—</b></span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <h2>🔥 Forged words <span id="found-count">0</span></h2>
+      <ol id="found"></ol>
+      <div class="twist">
+        <h2>✦ The twist</h2>
+        <ul>
+          <li><b>Chain:</b> start a word with the last letter of the one before — the multiplier climbs to ×5.</li>
+          <li><b>Golden letter:</b> the glowing tile is worth +50 in any word.</li>
+          <li><b>Perfect Forge:</b> use all 7 tiles in one word: +250 &amp; +5s.</li>
+          <li><b>Riddle card:</b> every 15s a riddle appears — forge its answer for +150 &amp; +3s.</li>
+          <li><b>Wild ★:</b> at 30s left a wild tile joins the rack — it stands for any letter.</li>
+          <li><b>Level up:</b> every 200 pts adds +3s and rarer letters (J, Q, X, Z).</li>
+        </ul>
+        <p class="keys">Keyboard: letters to pick · Enter forge · Backspace undo · Esc pause. Mouse &amp; touch: tap the tiles.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>LETTERFORGE — an original word game. 2,970 everyday words in its own wordbook, written for this game. No login, no network, nothing to install.</footer>
+</div>
+
+<div id="screen-title" class="overlay">
+  <div class="panel">
+    <h1>⚒ LETTERFORGE</h1>
+    <p class="subtitle">A 60-second word rush. No two rounds play the same.</p>
+    <h2>How to play</h2>
+    <ol class="how">
+      <li><b>Forge words</b> from the 7-letter rack — type or tap, then Enter. Words of 3–8 letters score length² × 10.</li>
+      <li><b>Chain them:</b> start each new word with the last letter of the last one and the bonus climbs to ×5.</li>
+      <li><b>Chase the extras:</b> golden letters (+50), a Perfect Forge with all 7 tiles (+250 &amp; +5s), riddle cards (+150 &amp; +3s), and a wild ★ tile at 30 seconds left.</li>
+      <li><b>Beat the clock:</b> 60 seconds, plus every bonus second you earn. Level up every 200 points.</li>
+    </ol>
+    <p class="keys">Keyboard: letters · Enter forge · Backspace undo · Esc pause — or tap the tiles with mouse / touch.</p>
+    <button id="start" type="button" class="primary big">▶ START FORGING</button>
+    <p class="fine">2,970 words in the forge's own wordbook · sounds synthesized live · best scores kept in this browser only</p>
+  </div>
+</div>
+
+<div id="screen-paused" class="overlay hidden">
+  <div class="panel">
+    <h1>⏸ PAUSED</h1>
+    <p class="subtitle">The clock is waiting for you.</p>
+    <button id="resume" type="button" class="primary big">▶ RESUME</button>
+    <button id="quit" type="button">Quit to title</button>
+  </div>
+</div>
+
+<div id="screen-over" class="overlay hidden">
+  <div class="panel">
+    <h1>⏱ TIME'S UP!</h1>
+    <p id="new-best" class="new-best hidden">★ NEW BEST SCORE! ★</p>
+    <div class="final">
+      <div class="final-score"><label>FINAL SCORE</label><b id="final-score">0</b></div>
+      <div class="final-grade"><label>GRADE</label><b id="final-grade" class="grade grade-D">D</b></div>
+    </div>
+    <div class="final-stats">
+      <span>Words <b id="final-words">0</b></span>
+      <span>Best word <b id="final-best">—</b></span>
+      <span>Best chain <b id="final-chain">×1</b></span>
+      <span>Accuracy <b id="final-acc">—</b></span>
+    </div>
+    <h2>Words you missed from the last rack</h2>
+    <ol id="missed" class="missed"></ol>
+    <h2>🏆 Local leaderboard</h2>
+    <ol id="board" class="board-list"></ol>
+    <button id="again" type="button" class="primary big">↻ FORGE AGAIN</button>
+    <p class="fine">Tip: chain your words — a ×5 chain turns a 5-letter word into 1,250 points.</p>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
